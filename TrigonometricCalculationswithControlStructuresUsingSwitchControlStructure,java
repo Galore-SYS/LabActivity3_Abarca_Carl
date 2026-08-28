@@ -1,0 +1,583 @@
+// Compiled Problems
+
+// Added note: This was coded within 'VS Code', and unlike netbeans it doesn't require the declaration of the package. If testing the codes within this source file, it is advised to either use 'VS Code' as I have or adjust accordingly.
+
+
+
+// =============================================//
+// Problem 1: Trigonometric Function Calculator //
+// =============================================//
+
+// Why do we need to convert angles from degrees to radians? - Because Java's trigonometric commands, such as Math.sin, Math.cos and Math.tan, expect angle values to be in radians, thus why we need to convert it beforehand.
+// What makes tangent undefined at certain angles? - At angles 90 degrees, 270 degrees and any full rotation equivalent have the cosine value of 0, and the formula of tan being "tan=sin/cos", and dividing anything with zero is mathematically undefined.
+// How could you modify this program to also calculate reciprocal functions (cosecant, secant, cotangent)? - I modified my program by adding an option to get the reciprocal value of the trigonometric identity. I achieved this by recalling the reciprocal identities of the functions, which are 1/sin, 1/cos and cos/sin. 
+ 
+
+
+import java.util.Scanner;
+import static java.lang.Math.*;
+
+public class TrigonometryLab {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("Input an angle in degrees!: ");
+            if (!input.hasNextDouble()) {
+                System.out.println("Invalid angle. Please enter a number.");
+                input.next();
+                continue;
+            } 
+            // Dictating the necessary variables beforeghand.
+            double degrees = input.nextDouble();
+            double radians = Math.toRadians(degrees); // Converting the degrees into radians beforehand, because "Math." commands strictly expect angle values in radians.
+            double angles = Math.abs(degrees) % 360; // Added to wrap large numbers into a single 360 degrees.
+            double sinValue = Math.sin(radians);
+            double cosValue = Math.cos(radians);
+            double tanValue = Math.tan(radians);
+            double cotValue = (cosValue/sinValue);
+
+            System.out.println("Choose a function! \n 1: Sine \n 2: Cosine \n 3: Tangent \n 4: All Three!");
+            System.out.println("What will it be?: ");
+            if (!input.hasNextInt()) {
+                System.out.println("Pick a number, mister!");
+                input.next();
+                continue;
+            }
+
+            int choice = input.nextInt();
+            if (choice < 1 || choice > 4) {
+                System.out.println("Invalid choice. Please Enter A Number Between 1 And 4!");
+                continue;
+            }
+
+            switch (choice) {
+
+                case 1:
+                    System.out.println("Your Sine Value is: " + sinValue);
+                    System.out.println("Would You Also Like The Reciprocal Of This Angle?: Yes/No");
+                    String reciprocalChoiceSin = input.next().toLowerCase();
+         
+                    switch (reciprocalChoiceSin) {
+                        case "yes":
+                        case "y":
+                            System.out.println("Your Cosecant Value is: " + (1.0/sinValue));
+                            break;
+
+                        case "no":
+                        case "n":
+                            System.out.println("Understood, Have A Great Day!");
+                            break;
+
+                        default:
+                            System.out.println("Invalid Input. Automatically Exiting Program...");
+                            break;
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("Your Cosine Value is: " + cosValue);
+                    System.out.println("Would You Also Like The Reciprocal Of This Angle?: Yes/No");
+                    String reciprocalChoiceCos = input.next().toLowerCase();
+
+                    switch (reciprocalChoiceCos) {
+                        case "yes":
+                        case "y":
+                            System.out.println("Your Secant Value is: " + (1.0/cosValue));
+                            break;
+                        case "no":
+                        case "n":
+                            System.out.println("Understood, Have A Great Day!");
+                            break;
+                        default:
+                            System.out.println("Invalid Input. Automatically Exiting Program...");
+                            break;
+                    } 
+                    break;
+
+                case 3:
+                     if ((angles >= 89 && angles <= 91) || (angles >= 269 && angles <= 271)) { // 90 degree and 270 degree (also, any full rotation equivalent) has its cosine equal to zero, and as you recall the tangent formula is tan = sin/cos, and any division by zero is mathematically undefined.
+                    System.out.println("Hmmm... Angle is close to 90° or 270°. Tangent is undefined!");
+                     }  
+                    System.out.println("Your Tangent Value is: " + tanValue);
+                    System.out.println("Would You Also Like The Reciprocal Of This Angle?: Yes/No");
+                    String reciprocalChoiceTan = input.next().toLowerCase();
+
+                    switch (reciprocalChoiceTan) {
+                        case "yes":
+                        case "y":
+                            System.out.println("Your Cotangent Value Is: " + (1.0/tanValue));
+                            break;
+                        case "no":
+                        case "n":
+                            System.out.println("Understood, Have A Great Day!");
+                            break;
+                        default:
+                            System.out.println("Invalid Input. Automatically Exiting Program...");
+                            break;
+                    }
+
+                    break;
+                case 4:
+                    if (( angles >= 89 && angles <= 91) || (angles >= 269 && angles <= 271)) {
+
+                        System.out.println("It Seems Your Value Will Cause The Tangent Output To Become Undefined. \n Do You Wish To Proceed Without The Tangent Value?: Y/N");
+                        String valuesWithoutTanChoice = input.next().toLowerCase();
+
+                        switch (valuesWithoutTanChoice) {
+                            case "yes": 
+                            case "y":
+                                System.out.println("Your Sine Value is: " + sinValue + "\nYour Cosine Value is: " + cosValue);
+                                System.out.println("Do You Wish To See Their Respective Reciprocal Values?: Y/N");
+                                String valuesWithoutTanRECPChoice = input.next().toLowerCase();
+                                
+                                switch (valuesWithoutTanRECPChoice) {
+                                    case "yes":
+                                    case "y":
+                                        System.out.println("Your Cosecant Value is: " + (1.0/sinValue) + "\nYour Secant Value is: " + (1/cosValue));                                        
+                                        break;
+
+                                    case "no":
+                                    case "n":
+                                        System.out.println("Understood, Have A Great Day!");
+                                        break;
+                                
+                                    default:
+                                        System.out.println("Invalid Input. Automatically Exiting Program...");
+                                        break;
+                                }
+                                    
+                                break;
+                        
+                            case "no":
+                            case "n":
+                                System.out.println("Understood, Input A Different Value.");
+                                break;
+                                
+                            default:
+                                break;
+                        }
+                    }
+                    else {
+                            System.out.println("Oh, wow! you've chosen that i see... let's see here... \n" +
+                            "Your Sine Value is: " + sinValue + "\nYour Cosine Value is: " + cosValue +
+                            "\nYour Tangent Value is: " + tanValue);
+                            System.out.println("Would You Like The Reciprocals Of These Values?: Y/N");
+                            String valuesAllOptionsReciprocal = input.next().toLowerCase();
+
+                            switch (valuesAllOptionsReciprocal) {
+                                case "yes":
+                                case "y":
+                                System.out.println("Your Cosecant Value is: " + (1.0/sinValue) + "\nYour Secant Value is: " + (1/cosValue) + "\nYour Cotangent Value Is: " +cotValue);    
+                                    break;
+
+                                case "no":
+                                case "n":
+                                    System.out.println("Understood, Have A Great Day!");
+                                    break;
+                                default:
+                                    break;
+                            }
+
+                    }    
+                    break;
+                default:
+                    break;
+            }
+            
+            break;
+        }
+        
+         input.close();
+    }
+}
+
+
+
+
+//=============================================//
+//      Problem 2: Angle Quadrant Detector     //
+//=============================================//
+
+
+
+// Critical Thinking Questions: //
+// Why is it important to normalize angles before determining their quadrant? 
+// - In my understanding, this is important because angles are measured around a circle with 360 degrees in one complete rotation. Normalizing the angle helps us determine its actual position on the circle and identify its quadrant.
+// How does the sign of trigonometric functions change across different quadrants? 
+// - The signs of trigonometric functions change across quadrants based on the positive or negative signs of the point's coordinates (x, y) on the Cartesian plane.
+// What special considerations are needed for angles exactly on the axes?
+// - Angles that like on the axis lie on the boundary between quadrants, so they don't belong to any single quadrant, because of that, their sin or cos value equote to zero, so their values are stricly between 1, -1, or 0.
+
+
+import java.util.Scanner;
+import static java.lang.Math.*;
+
+public class TrigonometryLab {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+
+        // Variables
+        // Double degrees = input.nextDouble();
+        // Double radians = Math.toRadians(degrees);
+        // Double normalized = ((degrees % 360) + 360) % 360;
+        
+    
+        System.out.println("Good day, mister!\nWould you like to use this 'Angle Quadrant Detector' program?: Y/N");
+        String usageInput = input.next().trim().toLowerCase();
+
+        switch (usageInput) {
+            case "yes":
+            case "y":
+               System.out.println("\nWonderful!\nNow kindly input your angle, and I'll determine which quadrant it falls into on the coordinate plane!");
+
+                while (true) {
+                    System.out.print("\nEnter angle in degrees: ");
+
+                    if (!input.hasNextDouble()) {
+                        System.out.println("Bzzt! That's an invalid angle! Please enter a proper number!");
+                        input.next();
+                        continue;
+                    }
+
+                    double degreeInput = input.nextDouble();
+                    double normalized = ((degreeInput % 360) + 360) % 360;
+
+                    System.out.println("Normalized Angle: " + normalized + "°");
+
+                    
+                    if (normalized == 0) {
+                        System.out.println("Location: Positive X-axis");
+                        System.out.println("Signs: \nSine: Zero (0) \nCosine: Positive (+) \nTangent: Zero (0)");
+                    } else if (normalized > 0 && normalized < 90) {
+                        System.out.println("Location: Quadrant I");
+                        System.out.println("Signs: \nSine: Positive (+) \nCosine: Positive (+) \nTangent: Positive (+)");
+                    } else if (normalized == 90) {
+                        System.out.println("Location: Positive Y-axis");
+                        System.out.println("Signs: \nSine: Positive (+) \nCosine: Zero (0) \nTangent: Undefined");
+                    } else if (normalized > 90 && normalized < 180) {
+                        System.out.println("Location: Quadrant II");
+                        System.out.println("Signs: \nSine: Positive (+) \nCosine: Negative (-) \nTangent: Negative (-)");
+                    } else if (normalized == 180) {
+                        System.out.println("Location: Negative X-axis");
+                        System.out.println("Signs: \nSine: Zero (0) \nCosine: Negative (-) \nTangent: Zero (0)");
+                    } else if (normalized > 180 && normalized < 270) {
+                        System.out.println("Location: Quadrant III");
+                        System.out.println("Signs: \nSine: Negative (-) \nCosine: Negative (-) \nTangent: Positive (+)");
+                    } else if (normalized == 270) {
+                        System.out.println("Location: Negative Y-axis");
+                        System.out.println("Signs: \nSine: Negative (-) \nCosine: Zero (0) \nTangent: Undefined");
+                    } else { 
+                        System.out.println("Location: Quadrant IV");
+                        System.out.println("Signs: \nSine: Negative (-) \nCosine: Positive (+) \nTangent: Negative (-)");
+                    }
+
+                    System.out.print("\nTest another angle?: Y/N ");
+                    String repeat = input.next().trim().toLowerCase();
+                    if (repeat.equals("no") || repeat.equals("n")) {
+                        System.out.println("Have a great day!");
+                        break;
+                    }
+                }
+                break;
+
+            case "no":
+            case "n":
+                System.out.println("Understood. Have a great day!");
+                break;
+
+            default:
+                System.out.println("Invalid response. Program exiting...");
+                break;
+        }
+        
+        input.close();
+    }
+    
+        
+}   
+
+
+
+
+//=============================================//
+//       Problem 3: Right Triangle Solver      //
+//=============================================//
+
+
+
+import java.util.Scanner;
+import static java.lang.Math.*;
+
+// Why must we validate that angles in a right triangle are less than 90°?
+// - Because the sum of all the angles within a triangle is always 180 degrees.
+// How does your program handle the different cases of known values?
+// - I used switches that corresponds to blocks that will handle the required calculations.
+// What would happen if a user entered values that don't form a valid right triangle?
+// - Entering invalid values would produce mathematical errors.
+
+
+public class TrigonometryLab {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // VARIABLES
+        Double a = 0.0, b = 0.0, c = 0.0;
+        Double A = 0.0, B = 0.0, C = 90.0;
+
+        while (true) {
+        System.out.println("Good day! I'll be here to assits you on solving the missing elements of a right angle triangle!");
+        System.out.println("How many elements do you know, Mister?: \n1: Two Legs (a + b) \n2: Leg (a) + Hypotenuse (c) \n3: Leg (a) + Angle (A) \n4: Hypotenuse (c) + Angle (A) ");
+       
+            
+            if (!input.hasNextInt()) {
+                System.out.println("Please Input A Valid Choice, Mister!");
+                input.next();
+                continue;
+            }
+
+            int elementInput = input.nextInt();
+
+            
+                switch (elementInput) {
+                case 1:
+                     System.out.print("Enter length of Leg a: ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            a = input.nextDouble();
+                            if (a > 0) break; 
+                            } else {
+                            input.next(); 
+                            }
+                            System.out.print("Invalid! Enter a positive number for Leg a: ");
+                    }
+                    System.out.print("Enter length of Leg b: ");
+                        while (true) {
+                        if (input.hasNextDouble()) {
+                            b = input.nextDouble();
+                            if (b > 0) break; 
+                        } else {
+                                input.next(); 
+                            }
+                            System.out.print("Invalid! Enter a positive number for Leg b: ");
+                            }
+                    
+                    c = Math.hypot(a, b);
+                    A = Math.toDegrees(Math.atan(a / b));
+                    B = 90.0 - A;
+
+                        System.out.printf("\nThe Results are!: \n");
+                        System.out.printf("Hypotenuse (c): %.4f\n", c);
+                        System.out.printf("Angle A       : %.2f°\n", A);
+                        System.out.printf("Angle B       : %.2f°\n", B);
+                        System.out.printf("Area          : %.4f\n", 0.5 * a * b);
+                    break;
+
+                case 2:
+                        System.out.print("Enter length of Leg a: ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            a = input.nextDouble();
+                            if (a > 0) break;
+                        } else {
+                            input.next();
+                        }
+                        System.out.print("Invalid! Enter a positive number for Leg a: ");
+                    }
+
+                    System.out.print("Enter length of Hypotenuse c: ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            c = input.nextDouble();
+                            if (c > a) break; 
+                            System.out.print("Invalid! Hypotenuse must be greater than Leg a (" + a + "): ");
+                        } else {
+                            input.next();
+                            System.out.print("Invalid! Enter a positive number for Hypotenuse c: ");
+                        }
+                    }
+
+                    b = sqrt(c * c - a * a);
+                    A = toDegrees(asin(a / c));
+                    B = 90.0 - A;
+
+                    System.out.printf("\nThe Results are!: \n");
+                    System.out.printf("Side a (Leg)        : %.4f\n", a);
+                    System.out.printf("Side b (Leg)        : %.4f\n", b);
+                    System.out.printf("Side c (Hypotenuse) : %.4f\n", c);
+                    System.out.printf("Angle A             : %.2f°\n", A);
+                    System.out.printf("Angle B             : %.2f°\n", B);
+                    System.out.printf("Angle C (Right)     : %.2f°\n", C);
+                    System.out.printf("Area                : %.4f\n", 0.5 * a * b);
+                        break;
+
+                    case 3:
+                        System.out.print("Enter length of Leg a: ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            a = input.nextDouble();
+                            if (a > 0) break;
+                        } else {
+                            input.next();
+                        }
+                        System.out.print("Invalid! Enter a positive number for Leg a: ");
+                    }
+
+                    System.out.print("Enter measure of Angle A in degrees (0° < A < 90°): ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            A = input.nextDouble();
+                            if (A > 0 && A < 90) break; 
+                        } else {
+                            input.next();
+                        }
+                        System.out.print("Invalid! Enter an angle strictly between 0° and 90°: ");
+                    }
+
+                    B = 90.0 - A;
+                    double radA3 = toRadians(A);
+                    b = a / tan(radA3);
+                    c = a / sin(radA3);
+
+                    System.out.printf("\nThe Results are!: \n");
+                    System.out.printf("Side a (Leg)        : %.4f\n", a);
+                    System.out.printf("Side b (Leg)        : %.4f\n", b);
+                    System.out.printf("Side c (Hypotenuse) : %.4f\n", c);
+                    System.out.printf("Angle A             : %.2f°\n", A);
+                    System.out.printf("Angle B             : %.2f°\n", B);
+                    System.out.printf("Angle C (Right)     : %.2f°\n", C);
+                    System.out.printf("Area                : %.4f\n", 0.5 * a * b);
+                        break;
+                        
+                    case 4:
+                        System.out.print("Enter length of Hypotenuse c: ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            c = input.nextDouble();
+                            if (c > 0) break;
+                        } else {
+                            input.next();
+                        }
+                        System.out.print("Invalid! Enter a positive number for Hypotenuse c: ");
+                    }
+
+                    System.out.print("Enter measure of Angle A in degrees (0° < A < 90°): ");
+                    while (true) {
+                        if (input.hasNextDouble()) {
+                            A = input.nextDouble();
+                            if (A > 0 && A < 90) break;
+                        } else {
+                            input.next();
+                        }
+                        System.out.print("Invalid! Enter an angle strictly between 0° and 90°: ");
+                    }
+
+                    B = 90.0 - A;
+                    double radA4 = toRadians(A);
+                    a = c * sin(radA4);
+                    b = c * cos(radA4);
+
+                    System.out.printf("\nThe Results are!: \n");
+                    System.out.printf("Side a (Leg)        : %.4f\n", a);
+                    System.out.printf("Side b (Leg)        : %.4f\n", b);
+                    System.out.printf("Side c (Hypotenuse) : %.4f\n", c);
+                    System.out.printf("Angle A             : %.2f°\n", A);
+                    System.out.printf("Angle B             : %.2f°\n", B);
+                    System.out.printf("Angle C (Right)     : %.2f°\n", C);
+                    System.out.printf("Area                : %.4f\n", 0.5 * a * b);
+                        break;
+                    
+                    default:
+                        System.out.println("Please Input A Valid Choice, Mister!");
+                        input.next();
+                        continue;
+                }
+               break;
+            
+            }
+
+         input.close();
+    }
+}
+
+
+
+//===================================================//
+//     Problem 4: Trigonometric Identity Verifier    //
+//===================================================//
+
+// Fix this damn code soon bruh
+
+import java.util.Scanner;
+import static java.lang.Math.*;
+
+
+//Why is it important to normalize angles before determining their quadrant?
+// - Google stated that "Computers introduce tiny rounding errors when storing decimals in binary, so a tolerance allows us to safely accept nearly identical values as mathematically equal."
+// So, I compared the value difference with my tolerance to see if the value holds within the given identity! 
+//How does the sign of trigonometric functions change across different quadrants?
+// - 1 + tan²Θ = sec²Θ is the most suscestible because you need to divide near zero and my previous problem stated dividing near 90 degrees or 270 degrees explode the value toward infinity and making it mathematically undefined.
+//What special considerations are needed for angles exactly on the axes?
+// - If you mean 90 degrees and 270 degrees, which has the cos value of 0, when this value is put through my tolerance check it will fail, leading to a value that will not hold.
+
+public class TrigonometryLab4 {
+
+    public static void main (String[] arg) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.println("Good Day, Mister!");
+        System.out.println("I am a program created to help verify trignometric identities!");
+        System.out.println("Can you kindly input an angle in degrees!");
+
+        double angle = input.nextDouble();
+        double radians = Math.toRadians(angle);
+        double tolerance = 0.00001;
+
+        
+            // Identity 1
+            double iden1 = Math.sin(radians) * Math.sin(radians) + Math.cos(radians) * Math.cos(radians);
+            double iden1eql = 1.0;
+            double iden1diff = Math.abs(iden1 - iden1eql);
+
+            System.out.println("\nsin²Θ + cos²Θ = 1 Value: ");
+            if (iden1diff < tolerance) {
+                System.out.println("The Value Holds!");
+            } else {
+                System.out.println("The Value Does Not Hold!");
+                System.out.println("Difference: " + iden1diff);
+            }
+
+            // Identity 2
+            double iden2 = 1.0 + (Math.tan(radians) * Math.tan(radians));
+            double iden2eql = (1/Math.cos(radians)); 
+            double iden2diff = Math.abs(iden2 - iden2eql);
+
+            System.out.println("\n1 + tan²Θ = sec²Θ Value: ");
+
+            if (iden2diff < tolerance) {
+                System.out.println("The Value Holds!");
+            } else {
+                System.out.println("The Value Does Not Hold!");
+                System.out.println("Difference: " + iden2diff);
+            }
+
+            // identity 3 
+            double iden3val = Math.sin(2 * radians);
+            double iden3eql = 2 * Math.sin(radians) * Math.cos(radians);
+            double iden3diff = Math.abs(iden3val - iden3eql);
+
+            System.out.println("\nsin(2Θ) = 2sinΘcosΘ Value: ");
+
+            if (iden3diff < tolerance) {
+                System.out.println("The Value Holds!");
+            } else {
+                System.out.println("The Value Does Not Hold!");
+                System.out.println("Difference: " + iden2diff);
+            
+    }
+        
+
+}
+
+}
