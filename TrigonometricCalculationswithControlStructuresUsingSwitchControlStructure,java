@@ -504,14 +504,11 @@ public class TrigonometryLab {
 
 
 //===================================================//
-//     Problem 4: Trigonometric Identity Verifier    //
+//    Problem 4: Trigonometric Identity Verifier   //
 //===================================================//
-
-// Fix this damn code soon bruh
 
 import java.util.Scanner;
 import static java.lang.Math.*;
-
 
 //Why is it important to normalize angles before determining their quadrant?
 // - Google stated that "Computers introduce tiny rounding errors when storing decimals in binary, so a tolerance allows us to safely accept nearly identical values as mathematically equal."
@@ -533,51 +530,67 @@ public class TrigonometryLab4 {
         double angle = input.nextDouble();
         double radians = Math.toRadians(angle);
         double tolerance = 0.00001;
+        int normalized = (int) (((angle % 360) + 360) % 360);
 
         
-            // Identity 1
-            double iden1 = Math.sin(radians) * Math.sin(radians) + Math.cos(radians) * Math.cos(radians);
-            double iden1eql = 1.0;
-            double iden1diff = Math.abs(iden1 - iden1eql);
+        // Identity 1
+        double iden1 = Math.sin(radians) * Math.sin(radians) + Math.cos(radians) * Math.cos(radians);
+        double iden1eql = 1.0;
+        double iden1diff = Math.abs(iden1 - iden1eql);
+        double sinVal = Math.sin(radians);
+        double cosVal = Math.cos(radians);
 
-            System.out.println("\nsin²Θ + cos²Θ = 1 Value: ");
-            if (iden1diff < tolerance) {
-                System.out.println("The Value Holds!");
-            } else {
-                System.out.println("The Value Does Not Hold!");
-                System.out.println("Difference: " + iden1diff);
-            }
+        System.out.println("\nsin²Θ + cos²Θ = 1 Value: ");
+        if (iden1diff < tolerance) {
+            System.out.println("The Value Holds!");
+        } else {
+            System.out.println("The Value Does Not Hold!");
+            System.out.println("Difference: " + iden1diff);
+        }
 
-            // Identity 2
-            double iden2 = 1.0 + (Math.tan(radians) * Math.tan(radians));
-            double iden2eql = (1/Math.cos(radians)); 
-            double iden2diff = Math.abs(iden2 - iden2eql);
+        // Identity 2
+        System.out.println("\n1 + tan²Θ = sec²Θ Value:");
 
-            System.out.println("\n1 + tan²Θ = sec²Θ Value: ");
+        switch (normalized) {
+            case 90:
+            case 270:
+                System.out.println("Undefined! Cosine is zero at this axis.");
+                break;
 
-            if (iden2diff < tolerance) {
-                System.out.println("The Value Holds!");
-            } else {
-                System.out.println("The Value Does Not Hold!");
-                System.out.println("Difference: " + iden2diff);
-            }
+            default:
+                double tanVal = Math.tan(radians);
+                double iden2 = 1.0 + (tanVal * tanVal);
+                
+                double secVal = 1.0 / cosVal;
+                double iden2eql = secVal * secVal;
+                
+                double iden2diff = Math.abs(iden2 - iden2eql);
 
-            // identity 3 
-            double iden3val = Math.sin(2 * radians);
-            double iden3eql = 2 * Math.sin(radians) * Math.cos(radians);
-            double iden3diff = Math.abs(iden3val - iden3eql);
+                if (iden2diff < tolerance) {
+                    System.out.println("The Value Holds!");
+                } else {
+                    System.out.println("The Value Does Not Hold!");
+                    System.out.println("Difference: " + iden2diff);
+                }
+                break;
+        } 
 
-            System.out.println("\nsin(2Θ) = 2sinΘcosΘ Value: ");
+        // identity 3 
+        double iden3val = Math.sin(2 * radians);
+        double iden3eql = 2 * Math.sin(radians) * Math.cos(radians);
+        double iden3diff = Math.abs(iden3val - iden3eql);
 
-            if (iden3diff < tolerance) {
-                System.out.println("The Value Holds!");
-            } else {
-                System.out.println("The Value Does Not Hold!");
-                System.out.println("Difference: " + iden2diff);
-            
+        System.out.println("\nsin(2Θ) = 2sinΘcosΘ Value: ");
+
+        if (iden3diff < tolerance) {
+            System.out.println("The Value Holds!");
+        } else {
+            System.out.println("The Value Does Not Hold!");
+            System.out.println("Difference: " + iden3diff);
+        } 
+
+        input.close(); 
     }
-        
-
 }
 
 }
